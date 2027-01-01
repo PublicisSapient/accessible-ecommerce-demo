@@ -150,7 +150,7 @@ export function enableSkipLinks() {
 
 export function focusOnElement(element) {
   if (element) {
-    // Basic check only to see if element exists. Can be expanded later to determine if its a focusable element, etc.
+    // Basic check only to see if element exists. Can be expanded later to determine if it's a focusable element, etc.
     window.requestAnimationFrame(function () {
       element.focus();
     });
