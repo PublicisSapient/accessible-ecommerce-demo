@@ -23,9 +23,9 @@ Please review the [BEM documentation](http://getbem.com/naming/) in preparation 
 
 Please branch off of the default branch. The default branch is currently `dev`
 
-Creating a new branch as follows. The general nomenclature for a branch should be 'feature/feature-name', 'defect/defect-id', 'hotfix/hotfix-date'. Ex) Create a feature by running the following in your terminal:
+Create a new branch as follows. The general nomenclature for a branch should be 'feature/feature-name', 'defect/defect-id', 'hotfix/hotfix-date'. Ex) Create a feature by running the following in your terminal:
 `
-git branch -b feature/carousel
+git checkout -b feature/carousel
 `
 
 Please be sure to provide detailed comments within your commits as follows:
@@ -72,7 +72,7 @@ And a local server will be started with hot-reloading/injection for js and scss 
 The project is using Parcel.js as a bundler/transpiler, which should auto-magically bundle any of the files that are embedded, linked or imported. There are some limitations, like the pre-compiled handlebars templates. See how the `sprites.svg` file is referenced in those templates for examples of how the relative paths need to be changed in these cases. 
 
 ### Handlebars.js
-We are using handlebars for templating and dynamic component re-rendering. See codebase for examples, detailed usage notes will be added later, but there was some distinctions made between a render-once template (like replacing placeholder blocks on a page for header/footer, or larger component blocks). These templates are usually inserted using `element.outerHTML`, so that the placeholder DOM element is replaced entirely. For components like the product grid or pagination—which need to be re-rendered any time the data changes—`element.innerHTML` is used.
+We are using handlebars for templating and dynamic component re-rendering. See codebase for examples, detailed usage notes will be added later, but there were some distinctions made between a render-once template (like replacing placeholder blocks on a page for header/footer, or larger component blocks). These templates are usually inserted using `element.outerHTML`, so that the placeholder DOM element is replaced entirely. For components like the product grid or pagination—which need to be re-rendered any time the data changes—`element.innerHTML` is used.
 
 ### Icons
 There's a single sprites.svg file that has (almost) all of the site's icons in it. These can be imported and styled individually. See codebase for examples, usage notes will be added later.
@@ -86,7 +86,7 @@ The header/main nav and PLP page are using CSS Grid and Flexbox. CSS Grid is ama
 ### Automated testing with Pa11y
 An automated accessibility test can be run to look for major accessibility or HTML validity errors. The test is run using pa11y-ci (https://github.com/pa11y/pa11y-ci).
 
-To run the test, stop any runner parcel server (Control + C) enter the following into Terminal:
+To run the test, stop any running parcel server (Control + C) and enter the following into Terminal:
 ```bash
 npm run test
 ```
@@ -105,5 +105,5 @@ To deploy to the public site, run the following in Terminal:
 npm run build
 npm run deploy
 ```
-This can be done from any working branch, but ideally would should be run from `dev` or `master`. 
+This can be done from any working branch, but ideally it should be run from `dev` or `master`. 
 *NB: These two lines will be simplified into a single command in the next update
